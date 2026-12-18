@@ -1,0 +1,11 @@
+# 安装目录：禁止下载 SQL；安装完成后建议整目录删除/重命名（PHP 层另有 installed.lock 锁定）
+Options -Indexes
+<FilesMatch "\.(sql|lock)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

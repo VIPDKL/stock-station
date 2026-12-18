@@ -1,0 +1,6 @@
+# 安装器生成的运行时配置与密钥
+includes/config.php
+data/installed.lock
+data/null_account.txt
+data/cache/*
+!data/cache/.gitkeep

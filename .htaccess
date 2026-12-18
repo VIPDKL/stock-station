@@ -1,0 +1,41 @@
+# 云股行情 根目录安全与默认配置（兼容 Apache 2.2 / 2.4 / cPanel 虚拟主机 / 二级域名）
+Options -Indexes
+DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+
+# 禁止访问隐藏文件
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 禁止直接下载敏感后缀
+<FilesMatch "\.(sql|lock|log|md|ini|conf|bak|db|sqlite)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 基础安全响应头
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
+
+# UTF-8 输出兜底
+AddType text/html;charset=utf-8 .html
+
+
+# 定制 404 / 403 页面（走失儿童救援中心风格）
+ErrorDocument 404 /404.php
+ErrorDocument 403 /403.php

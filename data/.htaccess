@@ -1,0 +1,9 @@
+# 运行时数据/缓存目录禁止 Web 访问，仅允许 PHP 内部读写
+Options -Indexes
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
